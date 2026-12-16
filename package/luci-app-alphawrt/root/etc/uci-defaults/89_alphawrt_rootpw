@@ -1,0 +1,12 @@
+#!/bin/sh
+# Contrasena root predeterminada (SPEED). Solo se aplica si root aun no
+# tiene contrasena: un sysupgrade vuelve a ejecutar este script y no debe
+# pisar la que haya puesto el cliente. Es la misma para la UI Basic, LuCI y SSH.
+# Hash SHA-512 generado con: openssl passwd -6 '<clave>'
+HASH='$6$5TB.ULqcqNPswQZk$6E1c5dSTcCo2ZtCqKjwk8vHa5mwSp5tUkHAuofEyce1nM.uEUBfEqdHLoVddXFRXQUaseLYdJGAmnCTptfD1F/'
+
+if grep -q '^root::' /etc/shadow; then
+	sed -i "s|^root::|root:$HASH:|" /etc/shadow
+fi
+
+exit 0
