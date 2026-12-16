@@ -58,6 +58,9 @@
 	--logo-a: var(--crimson);
 	--logo-b: var(--accent);
 	--logo-t: var(--ink);
+	/* logo SPEED (logo.svg#word): letras azules en claro, blancas en oscuro */
+	--logo-light: inline;
+	--logo-dark: none;
 
 	/* flat surfaces (daisyUI depth 0): popovers get a soft shadow only */
 	--seg-bg: var(--surface-3);
@@ -115,6 +118,9 @@
 }
 
 :root[data-darkmode="true"] {
+	--logo-light: none;
+	--logo-dark: inline;
+
 	--bg: #121317;
 	--surface: #1a1b20;
 	--surface-2: #121317;
@@ -1044,8 +1050,8 @@ header .brand-text {
 
 header .brand-word {
 	display: block;
-	width: 91px;
-	height: 20px;
+	width: 104px;
+	height: 25px;
 }
 
 /* back to the Simple UI at /, at the far right like a menu item */

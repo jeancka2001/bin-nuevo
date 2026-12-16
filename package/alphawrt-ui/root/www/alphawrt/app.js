@@ -54,7 +54,7 @@ function shell(page, main) {
 	const link = ([ id, label, ic ], cls) => h('a', { href: `#/${id}`, class: cls, 'aria-current': id == page ? 'page' : null }, icon(ic), label);
 	return h('div', { class: 'lg:flex' },
 		h('aside', { class: 'hidden lg:flex flex-col w-64 shrink-0 h-dvh sticky top-0 bg-base-100 border-r border-base-300 px-3 py-5' },
-			h('a', { href: '#/home', class: 'px-3 mb-6' }, logo('h-9 w-auto')),
+			h('a', { href: '#/home', class: 'px-3 mb-6' }, logo('h-14 w-auto')),
 			h('ul', { class: 'menu w-full gap-1 p-0 text-base' }, nav().map(n => h('li', {}, link(n, n[0] == page ? 'menu-active' : null)))),
 			h('ul', { class: 'menu w-full gap-1 p-0 mt-auto text-base' },
 				h('li', {}, themeButton('w-full')),
@@ -62,7 +62,7 @@ function shell(page, main) {
 				h('li', {}, h('a', { href: '#/logout' }, icon('logout'), 'Log out')))),
 		h('div', { class: 'flex-1 min-w-0' },
 			h('header', { class: 'lg:hidden sticky top-0 z-10 flex items-center h-14 px-4 bg-base-100 border-b border-base-300' },
-				h('a', { href: '#/home' }, logo('h-7 w-auto')),
+				h('a', { href: '#/home' }, logo('h-9 w-auto')),
 				h('a', { href: '#/setup', class: 'btn btn-ghost btn-sm ml-auto text-primary' }, icon('wand'), 'Quick Setup'),
 				h('span', { class: '-mr-2' }, themeButton())),
 			main),
@@ -78,7 +78,7 @@ function loginView(error) {
 	const pw = h('input', { type: 'password', name: 'password', class: 'grow min-w-0', autocomplete: 'current-password', autofocus: true });
 	const form = h('form', { class: 'card bg-base-100 border border-base-300 w-full max-w-sm' },
 		h('div', { class: 'card-body gap-4' },
-			logo('h-9 w-auto self-center mb-2'),
+			logo('h-14 w-auto self-center mb-2'),
 			h('h1', { class: 'text-xl font-bold text-center' }, 'Log in to this box'),
 			h('fieldset', { class: 'fieldset' },
 				h('legend', { class: 'fieldset-legend' }, 'Password'),
